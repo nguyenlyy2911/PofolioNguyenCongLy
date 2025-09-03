@@ -1,0 +1,870 @@
+
+
+
+
+/*====================================
+    0. CSS Custom Properties (Variables)
+======================================*/
+:root {
+    /* Colors */
+    --color-background-dark: #000000;      /* Màu nền đen */
+    --color-text-light: #CCCCCC;           /* Màu chữ xám (MẶC ĐỊNH - BẠN CÓ THỂ ĐỔI Ở ĐÂY) */
+    --color-primary-accent: #00BFFF;       /* Màu xanh lam sáng cho hover (MẶC ĐỊNH - BẠN CÓ THỂ ĐỔI Ở ĐÂY) */
+    --color-purple-accent: #9933ff;        /* Màu tím nhấn nhá */
+    --color-border-grey: #333333;          /* Một màu xám đậm cho viền/placeholder */
+
+
+    /* Fonts */
+    --font-body: 'Noto Sans', sans-serif;
+    --font-heading: 'Noto Sans', sans-serif;
+    --font-display: 'Power Grotesk', sans-serif;
+
+    /* Font Weights */
+    --font-weight-thin: 100;
+    --font-weight-extralight: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 800; /* Theo bảng của bạn, black cũng là 800 */
+
+
+    /* Font Sizes (Desktop 1440px) */
+    /* Body Text (Noto Sans) */
+    --fs-text-xxs: 0.625rem; /* 10px */
+    --fs-text-xs: 0.75rem;   /* 12px */
+    --fs-text-s: 0.875rem;   /* 14px */
+    --fs-text-m: 1rem;       /* 16px - Default body font size */
+    --fs-text-l: 1.125rem;   /* 18px */
+    --fs-text-xl: 1.25rem;   /* 20px */
+    /* Heading Text (Noto Sans) */
+    --fs-h1-heading: 2.5rem;   /* 40px */
+    --fs-h2-heading: 1.875rem; /* 30px */
+    --fs-h3-heading: 1.5rem;   /* 24px */
+    --fs-h4-heading: 1.25rem;  /* 20px */
+    --fs-h5-heading: 1.125rem; /* 18px */
+    --fs-h6-heading: 1rem;     /* 16px */
+    /* Display Text (Power Grotesk) */
+    --fs-h1-display: 5rem;    /* 80px */
+    --fs-h2-display: 4rem;    /* 64px */
+    --fs-h3-display: 3rem;    /* 48px */
+    --fs-h4-display: 2.25rem; /* 36px */
+    --fs-h5-display: 1.5rem;  /* 24px */
+    --fs-h6-display: 1.25rem; /* 20px */
+    /* Các kích thước lớn khác nếu cần (từ bảng line-height) */
+    --fs-text-4xl: 2.5rem; /* 40px */
+    --fs-text-6xl: 60px;
+    --fs-text-7xl: 72px;
+    --fs-text-8xl: 6rem;   /* 96px */
+    --fs-text-9xl: 8rem;   /* 128px */
+
+
+    /* Line Heights (Desktop) */
+    --lh-text-xxs: 13px;      /* 13px */
+    --lh-text-xs: 1rem;      /* 16px */
+    --lh-text-s: 1.25rem;    /* 20px */
+    --lh-text-m: 1.5rem;     /* 24px */
+    --lh-text-lg: 1.75rem;   /* 28px */
+    --lh-text-xl: 1.75rem;   /* 28px */
+    --lh-h3-heading: 2rem;   /* 32px */
+    --lh-h2-heading: 2.25rem;/* 36px */
+    --lh-text-4xl: 2.5rem;   /* 40px */
+    --lh-h1-heading: 3rem;   /* 48px */
+    --lh-text-6xl: 60px;
+    --lh-text-7xl: 72px;
+    --lh-text-8xl: 6rem;     /* 96px */
+    --lh-text-9xl: 8rem;     /* 128px */
+
+
+    /* Spacing Variables (Gap) */
+    --gap-none: 0px;
+    --gap-xxs: 0.125rem; /* 2px */
+    --gap-xs: 0.25rem;   /* 4px */
+    --gap-sm: 0.5rem;    /* 8px */
+    --gap-md: 0.75rem;   /* 12px */
+    --gap-lg: 1rem;      /* 16px */
+    --gap-xl: 1.5rem;    /* 24px */
+    --gap-2xl: 2rem;     /* 32px */
+    --gap-3xl: 3rem;     /* 48px */
+    --gap-4xl: 4rem;     /* 64px */
+    --gap-5xl: 5rem;     /* 80px */
+
+    /* Spacing Variables (Padding & Margin) */
+    --space-none: 0px;
+    --space-xxs: 0.125rem; /* 2px */
+    --space-xs: 0.25rem;   /* 4px */
+    --space-sm: 0.5rem;    /* 8px */
+    --space-md: 0.75rem;   /* 12px */
+    --space-lg: 1rem;      /* 16px */
+    --space-xl: 1.5rem;    /* 24px */
+    --space-2xl: 2rem;     /* 32px */
+    --space-3xl: 3rem;     /* 48px */
+    --space-4xl: 4rem;     /* 64px */
+    --space-5xl: 5rem;     /* 80px */
+}
+
+/*====================================
+    1. Font Face Rules (nhúng font cục bộ)
+======================================*/
+
+/*
+    GHI CHÚ QUAN TRỌNG CHO BẠN:
+    Dựa trên hình ảnh thư mục webfonts/ của bạn, bạn có:
+    - Một thư mục tên là 'Noto_Sans'
+    - Một file tên là 'PowerGrotesk-Regular'
+
+    Để các font này hoạt động, BẠN CẦN ĐẢM BẢO:
+    1. Các file font (ví dụ: .woff2, .woff, .ttf) của Noto Sans nằm trong thư mục webfonts/Noto_Sans/.
+       Bạn cần tạo MỘT @font-face rule cho MỖI TRỌNG LƯỢNG (Regular, Bold, v.v.) của Noto Sans mà bạn muốn dùng.
+    2. File PowerGrotesk-Regular của bạn có đủ các định dạng (.woff2, .woff, .ttf) và nằm trực tiếp trong thư mục webfonts/.
+
+    Dưới đây là CẤU TRÚC để bạn tự điền các đường dẫn và trọng lượng chính xác.
+    HÃY THAY THẾ 'your-font-file-name.woff2' và 'your-font-file-name.ttf' bằng TÊN FILE CHÍNH XÁC của bạn.
+*/
+
+/* Noto Sans - Ví dụ cho trọng lượng Regular (400) */
+@font-face {
+    font-family: 'Noto Sans';
+    src: url( "../webfonts/Noto_Sans/static/NotoSans_Condensed-Regular.ttf") format('woff2'), /* THAY TÊN FILE NÀY */
+    font-weight: 400; /* normal */
+    font-style: normal;
+    font-display: swap; /* Khuyên dùng để cải thiện trải nghiệm tải font */
+}
+
+/* Noto Sans - Ví dụ cho trọng lượng Bold (700) */
+@font-face {
+    font-family: 'Noto Sans';
+    src: url( "../webfonts/Noto_Sans/static/NotoSans_Condensed-Bold.ttf") format('woff2'), /* THAY TÊN FILE NÀY */
+         url('../webfonts/Noto_Sans/NotoSans-Bold.woff') format('woff');   /* THAY TÊN FILE NÀY */
+    font-weight: 700; /* bold */
+    font-style: normal;
+    font-display: swap;
+}
+/* ... TẠO THÊM @font-face rules TƯƠNG TỰ CHO CÁC TRỌNG LƯỢNG Noto Sans KHÁC BẠN MUỐN DÙNG (Extrabold, Light, v.v.) ... */
+
+
+/* Power Grotesk - Ví dụ cho trọng lượng Regular/Normal (vì tên file là PowerGrotesk-Regular) */
+@font-face {
+    font-family: 'Power Grotesk';
+    src: url("../webfonts/PowerGrotesk-Regular.ttf") format('woff2'), /* THAY TÊN FILE NÀY VÀ ĐUÔI FILE (ví dụ: .ttf) */
+         url("../webfonts/PowerGrotesk-Regular.ttf") format('woff');   /* THAY TÊN FILE NÀY VÀ ĐUÔI FILE */
+    font-weight: normal; /* Nếu font PowerGrotesk-Regular chỉ có một trọng lượng */
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/*====================================
+    2. Base Styles & Typography
+======================================*/
+body {
+    margin: 0;
+    font-family: var(--font-body); /* Noto Sans */
+    font-size: var(--fs-text-m); /* Default 16px */
+    line-height: var(--lh-text-m); /* Default 24px */
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    overflow-x: hidden; /* Ngăn cuộn ngang không mong muốn */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    color: #ffffff; /* Headings thường màu trắng để nổi bật */
+    font-family: var(--font-heading); /* Noto Sans */
+    font-weight: var(--font-weight-bold); /* Mặc định bold cho headings */
+}
+
+/* Áp dụng Font Sizes và Line Heights thông qua class */
+/* Heading Text (Noto Sans) */
+.heading-h1 { font-size: var(--fs-h1-heading); line-height: var(--lh-h1-heading); }
+.heading-h2 { font-size: var(--fs-h2-heading); line-height: var(--lh-h2-heading); }
+.heading-h3 { font-size: var(--fs-h3-heading); line-height: var(--lh-h3-heading); }
+.heading-h4 { font-size: var(--fs-h4-heading); line-height: var(--lh-text-xl); } /* Sử dụng line-height của text-xl */
+.heading-h5 { font-size: var(--fs-h5-heading); line-height: var(--lh-text-l); } /* Sử dụng line-height của text-l */
+.heading-h6 { font-size: var(--fs-h6-heading); line-height: var(--lh-text-m); } /* Sử dụng line-height của text-m */
+
+/* Display Text (Power Grotesk) */
+.display-h1 { font-family: var(--font-display); font-size: var(--fs-h1-display); line-height: var(--lh-text-9xl); font-weight: var(--font-weight-black); }
+.display-h2 { font-family: var(--font-display); font-size: var(--fs-h2-display); line-height: var(--lh-text-8xl); font-weight: var(--font-weight-black); }
+.display-h3 { font-family: var(--font-display); font-size: var(--fs-h3-display); line-height: var(--lh-text-7xl); font-weight: var(--font-weight-black); }
+.display-h4 { font-family: var(--font-display); font-size: var(--fs-h4-display); line-height: var(--lh-text-6xl); font-weight: var(--font-weight-black); }
+.display-h5 { font-family: var(--font-display); font-size: var(--fs-h5-display); line-height: var(--lh-text-xl); font-weight: var(--font-weight-black); }
+.display-h6 { font-family: var(--font-display); font-size: var(--fs-h6-display); line-height: var(--lh-text-l); font-weight: var(--font-weight-black); }
+
+/* Body Text (Noto Sans) */
+.text-xxs { font-size: var(--fs-text-xxs); line-height: var(--lh-text-xxs); }
+.text-xs { font-size: var(--fs-text-xs); line-height: var(--lh-text-xs); }
+.text-s { font-size: var(--fs-text-s); line-height: var(--lh-text-s); }
+.text-m { font-size: var(--fs-text-m); line-height: var(--lh-text-m); }
+.text-l { font-size: var(--fs-text-l); line-height: var(--lh-text-l); }
+.text-xl { font-size: var(--fs-text-xl); line-height: var(--lh-text-xl); }
+/* Specific large text classes (từ bảng line-height) */
+.text-4xl { font-size: var(--fs-text-4xl); line-height: var(--lh-text-4xl); }
+.text-6xl { font-size: var(--fs-text-6xl); line-height: var(--lh-text-6xl); }
+.text-7xl { font-size: var(--fs-text-7xl); line-height: var(--lh-text-7xl); }
+.text-8xl { font-size: var(--fs-text-8xl); line-height: var(--lh-text-8xl); }
+.text-9xl { font-size: var(--fs-text-9xl); line-height: var(--lh-text-9xl); }
+
+
+a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+}
+
+a:hover {
+    color: var(--color-primary-accent); /* MÀU HOVER CHUNG - BẠN CÓ THỂ ĐỔI Ở ĐÂY */
+}
+
+/*
+    GHI CHÚ CHO RESPONSIVE FONT SIZES:
+    Bạn đã cung cấp bảng font sizes cho Mobile. Khi đến phần Responsive,
+    chúng ta sẽ thêm các media queries để ghi đè các biến --fs-...
+    với giá trị tương ứng cho mobile trong các breakpoint đó.
+*/
+
+/*
+    GHI CHÚ VỀ CÁCH SỬ DỤNG SPACING (Margin/Padding/Gap):
+    Trong HTML của các phần sau, chúng ta sẽ áp dụng các biến --space-... và --gap-...
+    vào các thuộc tính CSS như margin, padding, gap, v.v. để kiểm soát khoảng cách.
+*/
+/*====================================
+    3. Navigation Bar
+======================================*/
+.container {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+.main-navbar {
+    position: fixed; /* Đặt trên Hero Section */
+    top: 0;
+    left: 0;
+    width: 100%; /* Đảm bảo thanh nav chiếm toàn bộ chiều rộng của viewport */
+    z-index: 1000; /* Đảm bảo nó luôn ở trên cùng */
+    background-color: rgba(0, 0, 0, 0.5); /* Nền hơi đen mờ, bạn có thể điều chỉnh opacity (0.2) */
+    backdrop-filter: blur(10px); /* Hiệu ứng làm mờ (glass effect) */
+    -webkit-backdrop-filter: blur(10px); /* Hỗ trợ cho trình duyệt Webkit (Safari) */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Viền mỏng, trắng, hơi trong suốt để tăng hiệu ứng kính */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Thêm đổ bóng nhẹ */
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng tổng chiều rộng */
+    /* Padding được quản lý bởi Bootstrap classes trong HTML: px-lg-4 và py-4 */
+}
+
+.navbar-container {
+    max-width: 1440px;
+    margin: 0 auto; /* Căn giữa nội dung Nav bar */
+    /* display, justify-content, align-items, width được quản lý bởi Bootstrap classes trong HTML */
+}
+
+/* -------------------- Styles cho Navbar Brand (PORTFOLIO) -------------------- */
+.navbar-brand {
+    font-family: var(--font-display); /* Power Grotesk */
+    font-size: var(--fs-h5-display);    /* 36px */
+    font-weight: var(--font-weight-normal); /* Đã đổi thành normal (400) như bạn yêu cầu */
+    color: var(--color-text-light); /* Màu mặc định của chữ */
+    text-transform: uppercase; /* Chữ in hoa */
+    letter-spacing: 1px;
+    white-space: nowrap; /* Đảm bảo "PORTFOLIO" không bị xuống dòng */
+    transition: color 0.3s ease; /* Hiệu ứng mượt mà khi hover */
+}
+
+.navbar-brand:hover {
+    color: var(--color-primary-accent); /* Màu xanh lam sáng khi hover */
+}
+
+/* -------------------- Styles cho Navbar Nav (Projects, About, etc.) -------------------- */
+.navbar-nav {
+    list-style: none; /* Bỏ dấu chấm mặc định của list */
+    margin: 0; /* Đảm bảo không có margin mặc định */
+    padding: 0; /* Đảm bảo không có padding mặc định */
+	justify-content: flex-end;
+    /* display, flex-direction, gap được quản lý bởi Bootstrap classes trong HTML */
+}
+
+.nav-item {
+    /* Khoảng cách giữa các nav-item đã được xử lý bằng Bootstrap class me-4 trong HTML */
+}
+
+.nav-link {
+    font-family: var(--font-body); /* Noto Sans */
+    font-size: var(--fs-text-s);    /* 14px */
+    color: var(--color-text-light); /* Màu mặc định của chữ */
+    /* text-transform: uppercase; */ /* Đã xóa dòng này để không in hoa */
+    white-space: nowrap; /* Đảm bảo các mục menu không bị xuống dòng */
+    padding: var(--space-xxs) 0; /* Padding nhỏ 2px trên và dưới cho link */
+	letter-spacing: 2px;
+    display: block; /* Để padding hoạt động tốt hơn trên toàn bộ khu vực click */
+    transition: color 0.3s ease; /* Hiệu ứng mượt mà khi hover */
+}
+
+.nav-link:hover {
+    color: var(--color-primary-accent); /* Màu xanh lam sáng khi hover */
+}
+/*====================================
+    4. Hero Section
+======================================*/
+.hero-container-custom {
+    max-width: 1440px; /* Đảm bảo khớp với max-width của navbar-container */
+    margin: 0 auto;    /* Đảm bảo căn giữa */
+    /* ... các thuộc tính khác của hero-container-custom ... */
+}
+.hero-section {
+    position: relative; /* Giữ relative cho background gradient */
+    width: 100%;
+    min-height: 100vh; /* Chiều cao tối thiểu bằng chiều cao viewport */
+    display: flex; /* Dùng flexbox để căn giữa nội dung theo chiều dọc và ngang */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    /* Đã tăng padding-top để tạo đủ khoảng trống cho Nav Bar */
+    padding-top: 420px; /* Tăng padding-top để tránh chồng lấn với Nav Bar. Có thể điều chỉnh thêm nếu cần. */
+    padding-bottom: 80px; /* Thêm padding-bottom để đảm bảo nội dung không dính sát đáy */
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng tổng chiều cao */
+
+    /* Background Gradient */
+    background: linear-gradient(
+        180deg, /* Hướng từ trên xuống dưới */
+        rgba(0,0,0,0) 0%, /* Màu đen trong suốt ở 0% */
+        rgba(4, 72, 199, 0.71) 30%, /* Màu xanh đậm #0448C7 ở 30% với 71% opacity */
+        rgba(121, 90, 224, 1) 41%, /* Màu tím #795AE0 ở 41% với 100% opacity */
+        rgba(4, 72, 199, 0.71) 71%, /* Màu xanh đậm #0448C7 ở 71% với 71% opacity */
+        rgba(0,0,0,0) 98% /* Màu đen trong suốt ở 98% */
+    );
+    background-size: cover; /* Đảm bảo gradient bao phủ toàn bộ */
+    background-position: center; /* Căn giữa gradient */
+}
+
+.hero-content {
+    /* Container Bootstrap đã có max-width mặc định, có thể điều chỉnh nếu cần */
+    max-width: 1400px; /* Điều chỉnh lại max-width để phù hợp với hình ảnh lớn */
+    width: 100%; /* Đảm bảo chiếm đủ chiều rộng */
+}
+
+.hero-name {
+    font-family: var(--font-display); /* Power Grotesk */
+    font-size: var(--fs-h4-display); /* 48px */
+    color: var(--color-text-light); /* Màu trắng/xám nhạt */
+    text-transform: uppercase;
+    margin-bottom: var(--space-2xl); /* Khoảng cách dưới NGUYEN CONG LY'S và PORTFOLIO */
+    line-height: 1.2; /* Tùy chỉnh line-height nếu chữ bị dính */
+    /* Để căn NGUYEN CONG LY'S ở góc trên bên trái của vùng nội dung: */
+    text-align: left; /* Căn trái trong cột của nó */
+    /* padding-left: var(--space-xxxl); */ /* Tùy chọn: bỏ padding-left nếu muốn nó sát lề của hero-content */
+    align-self: flex-start; /* Đảm bảo nó căn trái trong flex container */
+    margin-left: var(--space-xxxl); /* Thêm margin-left để đẩy vào từ lề của hero-content */
+	 position: absolute; /* Giữ nguyên position absolute */
+    top: -70px; /* Điều chỉnh khoảng cách từ phía trên của col-12. CÓ THỂ CẦN ĐIỀU CHỈNH */
+    left: auto; /* Đẩy chữ về sát lề trái của col-12 */
+}
+.hero-portfolio-img {
+    width: 1408px; /* Kích thước cố định */
+    height: 242px; /* Kích thước cố định */
+    max-width: 100%; /* Đảm bảo hình ảnh không tràn ra ngoài nếu màn hình nhỏ hơn */
+    height: auto; /* Giữ tỷ lệ khung hình */
+    display: block; /* Đảm bảo là block để margin auto hoạt động */
+    margin: 0 auto var(--space-2xl) auto; /* Căn giữa và thêm khoảng cách dưới */
+    object-fit: contain; /* Đảm bảo hình ảnh vừa vặn trong kích thước */
+	margin-top: -20px;
+}
+
+.hero-clip-img {
+    width: 1270px; /* Kích thước cố định */
+    height: 796px; /* Kích thước cố định */
+    max-width: 100%; /* Đảm bảo hình ảnh không tràn ra ngoài nếu màn hình nhỏ hơn */
+    height: auto; /* Giữ tỷ lệ khung hình */
+    display: block; /* Đảm bảo là block để margin auto hoạt động */
+    margin: 0 auto; /* Căn giữa ảnh */
+    object-fit: contain; /* Đảm bảo hình ảnh vừa vặn trong kích thước */
+}
+/*====================================
+    5. Abilities Section
+======================================*/
+.abilities-section {
+    background-color: var(--color-background-dark); /* Đảm bảo nền đen */
+    color: var(--color-text-light); /* Màu chữ mặc định */
+    padding-top: var(--space-5xl); /* Khoảng cách trên */
+    padding-bottom: var(--space-5xl); /* Khoảng cách dưới */
+}
+
+.abilities-container {
+    max-width: 1440px; /* Giữ kích thước container nhất quán */
+    margin: 0 auto; /* Căn giữa container */
+    padding-left: var(--space-3xl); /* Padding để tránh dính lề */
+    padding-right: var(--space-3xl); /* Padding để tránh dính lề */
+}
+
+.abilities-title {
+    /* Đã áp dụng class display-h1 từ HTML */
+    font-family: var(--font-display); /* Power Grotesk */
+    color: #FFFFFF; /* Màu trắng cho tiêu đề Abilities */
+    text-align: center;
+    margin-bottom: var(--space-4xl); /* Khoảng cách dưới tiêu đề Abilities */
+    /* font-weight không set cụ thể, sẽ dùng normal như trong @font-face */
+}
+
+.personal-details,
+.software-skills {
+    padding-left: var(--space-3xl); /* Đẩy nội dung vào từ lề trái của cột phải */
+}
+
+.personal-details-title,
+.software-title {
+    /* Đã áp dụng class display-h2 từ HTML theo yêu cầu */
+    font-family: var(--font-display); /* Power Grotesk */
+    color: #FFFFFF; /* Màu trắng cho tiêu đề Personal Details và Software */
+    margin-bottom: var(--space-lg); /* Khoảng cách dưới tiêu đề */
+}
+
+.personal-details p {
+    /* Đã áp dụng class text-xl từ HTML theo yêu cầu */
+    font-size: var(--fs-text-xl); /* Kích thước chữ cho đoạn mô tả */
+    line-height: var(--lh-text-xl); /* Chiều cao dòng cho đoạn mô tả */
+    color: var(--color-text-light); /* Màu chữ xám nhạt */
+    margin-bottom: var(--space-3xl); /* Khoảng cách dưới đoạn mô tả */
+}
+
+.equal-height {
+  display: flex; /* chuyển sang flexbox thay vì bootstrap grid mặc định */
+  align-items: stretch; /* cả 2 cột cao bằng nhau */
+  flex-wrap: wrap; /* vẫn giữ responsive */
+}
+
+.equal-height > div {
+  flex: 1 1 50%; /* chia đều 2 cột */
+}
+
+.experience-image {
+  object-fit: cover; /* Cho ảnh bám khít mà không méo */
+  height: 100%; /* ép chiều cao bằng bên phải */
+  width: 100%; /* chiếm đủ chiều ngang */
+  max-width: unset; /* gỡ max-width nếu cần ảnh bám khít */
+}
+
+/* Responsive Adjustments for Abilities Section */
+@media (max-width: 991.98px) { /* Cho tablet và mobile (màn hình nhỏ hơn lg) */
+    .abilities-title {
+        font-size: var(--fs-h2-display); /* Giảm kích thước font cho tiêu đề Abilities trên màn hình nhỏ hơn */
+        line-height: var(--lh-text-8xl);
+        margin-bottom: var(--space-3xl);
+    }
+
+    .personal-details,
+    .software-skills {
+        padding-left: 0; /* Bỏ padding-left trên màn hình nhỏ để nội dung sát lề cột */
+        text-align: center; /* Căn giữa nội dung văn bản trên mobile */
+    }
+
+    .personal-details-title,
+    .software-title {
+        text-align: center; /* Căn giữa tiêu đề Personal Details và Software trên mobile */
+    }
+    
+    .personal-details p {
+        text-align: left; /* Căn giữa đoạn văn bản trên mobile */
+    }
+
+    .abilities-image {
+        object-fit: cover; /* Cho ảnh bám khít mà không méo */
+  height: 100%; /* ép chiều cao bằng bên phải */
+  width: 100%; /* chiếm đủ chiều ngang */
+  max-width: unset; /* gỡ max-width nếu cần ảnh bám khít */
+    }
+
+    .software-logos {
+		display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+   
+    }
+
+    .software-logo {
+        object-fit: cover; /* Cho ảnh bám khít mà không méo */
+  height: 60%; /* ép chiều cao bằng bên phải */
+  width: 60%; /* chiếm đủ chiều ngang */
+  max-width: unset; /* gỡ max-width nếu cần ảnh bám khít */
+		
+    }
+.equal-height > div {
+  flex: 1 1 50%; /* chia đều 2 cột */
+	}
+}
+@media (max-width: 767.98px) { /* Cho mobile (màn hình nhỏ hơn md) */
+    .abilities-section {
+        padding-top: var(--space-4xl);
+        padding-bottom: var(--space-4xl);
+    }
+    .abilities-container {
+        padding-left: var(--space-lg);
+        padding-right: var(--space-lg);
+    }
+    .abilities-title {
+        font-size: var(--fs-h3-display); /* Giảm nữa kích thước font cho tiêu đề Abilities */
+        line-height: var(--lh-text-7xl);
+    }
+    .personal-details p {
+        font-size: var(--fs-text-m);
+        line-height: var(--lh-text-m);
+    }
+    .abilities-image {
+        object-fit: cover; /* Cho ảnh bám khít mà không méo */
+  height: 100%; /* ép chiều cao bằng bên phải */
+  width: 100%; /* chiếm đủ chiều ngang */
+  max-width: unset; /* gỡ max-width nếu cần ảnh bám khít */
+    }
+	.experience-image {
+        object-fit: cover; /* Cho ảnh bám khít mà không méo */
+  height: 100%; /* ép chiều cao bằng bên phải */
+  width: 100%; /* chiếm đủ chiều ngang */
+  max-width: unset; /* gỡ max-width nếu cần ảnh bám khít */
+    }
+	
+	.software-logos {
+		display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+   
+    }
+	
+    .software-logo {
+        object-fit: cover; /* Cho ảnh bám khít mà không méo */
+  height: 60%; /* ép chiều cao bằng bên phải */
+  width: 60%; /* chiếm đủ chiều ngang */
+  max-width: unset; /* gỡ max-width nếu cần ảnh bám khít */
+    }
+	.equal-height > div {
+  flex: 1 1 50%; /* chia đều 2 cột */
+	}
+	}
+
+
+
+
+.project-image{
+  width: 100%;
+  height: 450px;          /* cố định chiều cao */
+  object-fit: cover;      /* ảnh sẽ fill khung, có thể bị crop */
+  border-radius: 8px;
+  display: block;
+}
+.project-card {
+    background-color: #1a1a1a; /* Màu nền cho card project */
+    padding: var(--space-lg);
+    border-radius: var(--space-sm); /* Bo tròn góc card */
+    display: flex; /* Dùng flexbox để căn chỉnh nội dung */
+    flex-direction: column; /* Sắp xếp nội dung theo chiều dọc */
+    align-items: center; /* Căn giữa theo chiều ngang */
+    justify-content: center; /* Căn giữa theo chiều dọc */
+    height: 100%; /* Đảm bảo chiều cao bằng nhau trong cùng một hàng */
+	 position: relative;
+    border-radius: 20px; /* rounded-full from Tailwind */
+    /* backdrop-filter will only work if background is semi-transparent */
+    backdrop-filter: blur(16px); /* backdrop-blur-lg from Tailwind (adjust value as needed) */
+    -webkit-backdrop-filter: blur(16px); /* For Safari */
+    overflow: hidden; /* For the shine effect */
+    cursor: pointer;
+    transition: all 0.3s ease-out; /* transition-all duration-300 ease-out */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    justify-content: center;
+}
+
+/* Specific button styles (borders, background gradients, hover shadows) */
+.project-card {
+    border: 1px solid rgba(255, 255, 255, 0.1); /* border border-white/10 */
+    background: linear-gradient(to top right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)); /* bg-gradient-to-tr from-black/60 to-black/40 */
+}
+.project-card:hover {
+    border-color: rgba(255, 255, 255, 0.3); /* hover:border-white/30 */
+    background: linear-gradient(to top right, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.4)); /* hover:bg-gradient-to-tr hover:from-white/10 hover:to-black/40 */
+    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.2); /* hover:shadow-2xl hover:shadow-white/20 */
+    transform: scale(1.05); /* hover:scale-110 hover:rotate-3 */
+}
+
+
+.card-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent); /* bg-gradient-to-r from-transparent via-white/10 to-transparent */
+    transform: translateX(-100%); /* -translate-x-full */
+    transition: transform 0.7s ease-out; /* transition-transform duration-700 ease-out */
+}
+.project-card:hover .card-shine {
+    transform: translateX(100%); /* group-hover:translate-x-full */
+}
+
+
+
+/*====================================
+    6. Project
+======================================*/
+.experience-section {
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    padding-top: var(--space-5xl);
+    padding-bottom: var(--space-5xl);
+}
+
+.experience-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: var(--space-3xl);
+    padding-right: var(--space-3xl);
+}
+
+.experience-title {
+    /* Sử dụng class display-h1 từ HTML */
+    font-family: var(--font-display);
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: var(--space-4xl);
+}
+
+.experience-item {
+    margin-bottom: var(--space-2xl); /* Khoảng cách giữa các mục kinh nghiệm */
+}
+
+.experience-subtitle {
+    /* Sử dụng class display-h3 từ HTML */
+    font-family: var(--font-display);
+    color: #FFFFFF;
+    margin-bottom: var(--space-xs); /* Khoảng cách nhỏ dưới tiêu đề con */
+}
+
+.experience-date {
+    /* Sử dụng class text-xl từ HTML */
+    color: var(--color-text-light); /* Màu xám cho ngày tháng */
+    margin-bottom: var(--space-sm); /* Khoảng cách nhỏ dưới ngày tháng */
+}
+
+.experience-details {
+    /* Sử dụng class text-xl từ HTML */
+    color: #FFFFFF; /* Màu trắng cho nội dung gạch đầu dòng */
+    list-style: disc; /* Kiểu gạch đầu dòng */
+    margin-top: var(--space-sm);
+    padding-left: var(--space-xl); /* Thụt vào cho danh sách con */
+}
+
+.experience-details li {
+    margin-bottom: var(--space-xxs); /* Khoảng cách nhỏ giữa các mục con */
+}
+
+.experience-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 500px; /* Kiểm soát kích thước hình ảnh tương tự như Abilities */
+    /* Căn giữa hình ảnh trong cột bên phải */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Responsive Adjustments for Experience Section */
+@media (max-width: 991.98px) { /* Cho tablet và mobile (màn hình nhỏ hơn lg) */
+    .experience-title {
+        font-size: var(--fs-h2-display);
+        line-height: var(--lh-text-8xl);
+        margin-bottom: var(--space-3xl);
+    }
+    .experience-subtitle {
+        font-size: var(--fs-h4-display); /* Giảm kích thước cho tiêu đề con */
+        line-height: var(--lh-text-6xl);
+    }
+    .experience-date,
+    .experience-details {
+        font-size: var(--fs-text-l);
+        line-height: var(--lh-text-l);
+    }
+    .experience-image {
+        max-width: 300px; /* Điều chỉnh kích thước ảnh trên tablet */
+        margin-top: var(--space-3xl); /* Thêm khoảng cách trên ảnh khi nằm dưới */
+    }
+    .experience-item {
+        text-align: center; /* Căn giữa văn bản trên màn hình nhỏ */
+    }
+    .experience-details {
+        text-align: left; /* Giữ gạch đầu dòng căn trái */
+        margin-left: auto; /* Căn giữa list trong cột */
+        margin-right: auto;
+        max-width: 80%; /* Giới hạn chiều rộng của list để nó không quá rộng khi căn giữa */
+    }
+}
+
+
+@media (max-width: 767.98px) { /* Cho mobile (màn hình nhỏ hơn md) */
+    .experience-section {
+        padding-top: var(--space-4xl);
+        padding-bottom: var(--space-4xl);
+    }
+    .experience-container {
+        padding-left: var(--space-lg);
+        padding-right: var(--space-lg);
+    }
+    .experience-title {
+        font-size: var(--fs-h3-display);
+        line-height: var(--lh-text-7xl);
+    }
+    .experience-subtitle {
+        font-size: var(--fs-h5-display);
+        line-height: var(--lh-text-xl);
+    }
+    .experience-date,
+    .experience-details {
+        font-size: var(--fs-text-m);
+        line-height: var(--lh-text-m);
+    }
+    .experience-image {
+        max-width: 250px; /* Điều chỉnh kích thước ảnh trên mobile */
+    }
+.experience-equal-height {
+  display: flex;
+  align-items: stretch; /* Cho 2 cột cao bằng nhau */
+  flex-wrap: wrap; /* Giữ responsive khi hẹp */
+}
+
+.experience-equal-height > div {
+  flex: 1 1 50%; /* Mỗi cột chiếm 50% */
+}
+}
+.experience-image {
+  object-fit: cover; /* Ảnh lấp đầy không méo */
+  width: 100%;       /* Fill toàn bộ chiều ngang cột */
+  height: 100%;      /* Fill toàn bộ chiều cao cột */
+  max-width: none;   /* Gỡ giới hạn 500px cũ */
+  display: block;
+}
+	
+	
+	
+	
+
+
+/*====================================
+    Footer Section
+======================================*/
+.footer-section {
+	height: auto;
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    #000000 0%,   /* đen ở trên */
+    #0448C7 77%,  /* xanh dương */
+    #795AE0 100%  /* tím */
+  );
+  padding-top: 5rem;
+  overflow: hidden;
+	
+}
+.navbar-footer{
+	width: auto;
+    margin: 0 auto; /* Căn giữa nội dung Nav bar */
+    /* display, justify-content, align-items, width được quản lý bởi Bootstrap classes trong HTML */
+	border: 1px solid rgba(255, 255, 255, 0.1); /* border border-white/10 */
+}
+
+
+/* Footer Navigation */
+.footer-nav .nav-link {
+  font-size: 1.5rem; /* text-xl */
+  line-height: 1.6;
+  color: var(--color-text-light); /* Màu trắng/xám nhạt */
+  padding: 0.5rem 1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-nav .nav-item {
+  margin: 0 16px; /* 32px giữa các item */
+}
+
+.footer-nav .nav-link:hover {
+  color: var(--color-primary-accent);
+}
+
+/* Contact Me */
+.contact-me-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4-display);
+  color: var(--color-text-light); /* Màu trắng/xám nhạt */
+}
+
+.social-icons {
+  gap: 12px;
+	padding: 0 0 20px 0;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Background Portfolio Image */
+.portfolio-bg-text {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: 100%;
+  height: 172.22px;
+  overflow: hidden;
+}
+
+.portfolio-bg-img {
+	  width: 100%;
+  height: auto;          /* cố định chiều cao */
+  object-fit: cover;      /* ảnh sẽ fill khung, có thể bị crop */
+  border-radius: 8px;
+  display: flex;
+	justify-content: flex-end;
+  
+	
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-nav .nav-item {
+    margin: 0;
+  }
+  .footer-nav .nav-link {
+    padding: 0.25rem 0.5rem;
+  }
+  .contact-me-title {
+    font-size: 2.5rem;
+  }
+  .social-icon {
+    width: 30px;
+    height: 30px;
+  }
+	.portfolio-bg-img {
+	  width: 100%;
+  height: auto;          /* cố định chiều cao */
+  object-fit: cover;      /* ảnh sẽ fill khung, có thể bị crop */
+}
+
+@media (max-width: 576px) {
+  .footer-nav .nav-link {
+    font-size: 1rem;
+  }
+  .contact-me-title {
+    font-size: 2rem;
+  }
+  .social-icon {
+    width: 25px;
+    height: 25px;
+  }
+	.portfolio-bg-img {
+	  width: 100%;
+  height: auto;          /* cố định chiều cao */
+  object-fit: cover;      /* ảnh sẽ fill khung, có thể bị crop */
+}
+
+
